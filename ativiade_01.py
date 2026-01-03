@@ -9,10 +9,13 @@ root = Tk()
 class AppWindow:
     def __init__(self, master, backend=None):
         self.master = master
-        master.title("Weather Station")
+        master.title("Estação Meteorológica - Monitoramento em Tempo Real")
 
-        doublevar_temp = DoubleVar()
-        doublevar_umidade = DoubleVar()
+        # bloquear redimensionamento da janela
+        master.resizable(False, False)
+
+        doublevar_temp      = DoubleVar()
+        doublevar_umidade   = DoubleVar()
         doublevar_vel_vento = DoubleVar()
         doublevar_dir_vento = DoubleVar()
 
@@ -29,8 +32,10 @@ class AppWindow:
 
 
         FONT_NAME = "Arial"
-        FONT_SIZE = 16
+        FONT_SIZE = 14
         FONT_WEIGHT = "bold"
+        PAD_X = 5
+        PAD_Y = 5
 
         root.columnconfigure(0, weight=1)
         root.columnconfigure(1, weight=1)
@@ -39,45 +44,45 @@ class AppWindow:
         root.columnconfigure(4, weight=1)
 
         label_temp = Label(root, text=stringvar_temp.get(), font=(FONT_NAME, FONT_SIZE, FONT_WEIGHT))
-        label_temp.grid(row=0, column=0, sticky="ew")
+        label_temp.grid(row=0, column=0, sticky="ew", padx=PAD_X, pady=PAD_Y)
 
         label_umidade = Label(root, text=stringvar_umidade.get(), font=(FONT_NAME, FONT_SIZE, FONT_WEIGHT))
-        label_umidade.grid(row=0, column=1, sticky="ew")
+        label_umidade.grid(row=0, column=1, sticky="ew", padx=PAD_X, pady=PAD_Y)
 
         label_vel_vento = Label(root, text=stringvar_vel_vento.get(), font=(FONT_NAME, FONT_SIZE, FONT_WEIGHT))
-        label_vel_vento.grid(row=0, column=2, sticky="ew")
+        label_vel_vento.grid(row=0, column=2, sticky="ew", padx=PAD_X, pady=PAD_Y)
 
         label_dir_vento = Label(root, text=stringvar_dir_vento.get(), font=(FONT_NAME, FONT_SIZE, FONT_WEIGHT))
-        label_dir_vento.grid(row=0, column=3, sticky="ew")
+        label_dir_vento.grid(row=0, column=3, sticky="ew", padx=PAD_X, pady=PAD_Y)
 
         label_alarme = Label(root, text="Alarme", font=(FONT_NAME, FONT_SIZE, FONT_WEIGHT))
-        label_alarme.grid(row=0, column=4, sticky="ew")
+        label_alarme.grid(row=0, column=4, sticky="ew", padx=PAD_X, pady=PAD_Y)
 
         # indicadores
         self.doublevar_temp = DoubleVar()
         label_temp_ind = Label(root, textvariable=self.doublevar_temp, font=(FONT_NAME, FONT_SIZE, FONT_WEIGHT),
             background="black", foreground="yellow")
-        label_temp_ind.grid(row=1, column=0, sticky="ew")
+        label_temp_ind.grid(row=1, column=0, sticky="ew", padx=PAD_X, pady=PAD_Y)
 
         self.doublevar_umidade = DoubleVar()
         label_umidade_ind = Label(root, textvariable=self.doublevar_umidade, font=(FONT_NAME, FONT_SIZE, FONT_WEIGHT),
             background="black", foreground="yellow")
-        label_umidade_ind.grid(row=1, column=1, sticky="ew")
+        label_umidade_ind.grid(row=1, column=1, sticky="ew", padx=PAD_X, pady=PAD_Y)
 
         self.doublevar_vel_vento = DoubleVar()
         label_vel_vento_ind = Label(root, textvariable=self.doublevar_vel_vento, font=(FONT_NAME, FONT_SIZE, FONT_WEIGHT),
             background="black", foreground="yellow")
-        label_vel_vento_ind.grid(row=1, column=2, sticky="ew")
+        label_vel_vento_ind.grid(row=1, column=2, sticky="ew", padx=PAD_X, pady=PAD_Y)
 
         self.doublevar_dir_vento = DoubleVar()
         label_dir_vento_ind = Label(root, textvariable=self.doublevar_dir_vento, font=(FONT_NAME, FONT_SIZE, FONT_WEIGHT),
             background="black", foreground="yellow")
-        label_dir_vento_ind.grid(row=1, column=3, sticky="ew")
+        label_dir_vento_ind.grid(row=1, column=3, sticky="ew", padx=PAD_X, pady=PAD_Y)
 
         self.doublevar_alarme = BooleanVar()
         self.label_alarme_ind = Label(root, textvariable="    ", font=(FONT_NAME, FONT_SIZE, FONT_WEIGHT),
             background="black", foreground="yellow")
-        self.label_alarme_ind.grid(row=1, column=4, sticky="ew")
+        self.label_alarme_ind.grid(row=1, column=4, sticky="ew", padx=PAD_X, pady=PAD_Y)
 
     def update_values(self, temp, umidade, vel_vento, dir_vento, alarme):
         self.doublevar_temp.set(temp)
